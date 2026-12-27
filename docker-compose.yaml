@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: taskboard-img:latest 
+
+
+    container_name: Taskboard-cont
+    ports: 
+      - "4000:5000"
+
+    env_file:
+      - .env
+
+    
+    restart: unless-stopped
+
