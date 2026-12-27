@@ -41,7 +41,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Docker build
-        run: docker build -t taskboard-img:latest . 
-
+        run: docker build -t kunaal2311/taskboard-img:latest .
+        
       - name: Verify Docker Creation
         run: docker images
