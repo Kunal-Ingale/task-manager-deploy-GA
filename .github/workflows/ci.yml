@@ -42,9 +42,9 @@ jobs:
 
       - name: Docker build
         run: |
-        docker build \
-          -t kunaal2311/taskboard-img:latest \
-          -t kunaal2311/taskboard-img:${{ github.sha }} \
+          docker build \
+            -t kunaal2311/taskboard-img:latest \
+            -t kunaal2311/taskboard-img:${{ github.sha }} \
           .
       - name: Verify Docker Creation
         run: docker images
