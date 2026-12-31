@@ -61,4 +61,33 @@ pipeline{
       
     
 }
+
+post {
+    always {
+        echo "Job Name: ${env.JOB_NAME}"
+        echo "Build Number: ${env.BUILD_NUMBER}"
+        echo "Build URL: ${env.BUILD_URL}"
+    }
+
+    success {
+        echo 'Archiving Build Artifacts'
+
+        archiveArtifacts(
+            artifacts: 'dist/**',
+            fingerprint: true,
+            allowEmptyArchive: false
+        )
+
+        echo 'Artifacts Archived Successfully'
+    }
+
+    failure {
+        echo 'CI Pipeline Failed'
+    }
+
+    cleanup {
+        echo 'Cleaning Workspace'
+        deleteDir()
+    }
+}
 }
