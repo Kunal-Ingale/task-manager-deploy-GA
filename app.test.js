@@ -7,7 +7,7 @@ async function start(t, ready, model = {}) {
   const server = createApp(model, () => ready).listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
-  return 'http://127.0.0.1:' + server.address()
+  return 'http://127.0.0.1:' + server.address().port
 }
 
 for (const ready of [true, false]) {
